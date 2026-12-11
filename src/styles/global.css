@@ -440,27 +440,26 @@ a:hover {
 }
 
 .essay-body-wrap {
-  position: relative;
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
 }
 
 .essay-toc {
-  position: absolute;
-  top: 0;
-  left: -210px;
-  width: 175px;
-  height: 100%;
+  position: sticky;
+  top: 2.5rem;
   font-family: var(--font-sans);
+  padding-top: 0.25rem;
 }
 
 .essay-toc ol {
-  position: sticky;
-  top: 2.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .essay-toc li {
@@ -482,18 +481,16 @@ a:hover {
   color: var(--text);
 }
 
-@media (max-width: 1140px) {
-  .essay-toc {
-    position: static;
-    width: auto;
-    height: auto;
-    margin-bottom: 1.75rem;
-    padding-left: 0.9rem;
-    border-left: 1px solid var(--border);
+@media (max-width: 720px) {
+  .essay-body-wrap {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
-  .essay-toc ol {
+  .essay-toc {
     position: static;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--border);
   }
 }
 
