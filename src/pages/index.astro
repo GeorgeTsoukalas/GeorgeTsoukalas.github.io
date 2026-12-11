@@ -221,7 +221,7 @@ function formatDate(date: Date) {
         // Subtle faint grid dots on the right
         ctx.fillStyle = 'rgba(120, 113, 108, 0.08)';
         for (let y = 0; y < rows; y++) {
-          for (let x = Math.floor(cols * 0.48); x < cols; x++) {
+          for (let x = Math.floor(cols * 0.68); x < cols; x++) {
             ctx.fillRect(x * cell + 2, y * cell + 2, 1, 1);
           }
         }

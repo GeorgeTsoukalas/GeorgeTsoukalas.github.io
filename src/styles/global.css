@@ -130,15 +130,15 @@ a:hover {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    transparent 48%,
-    rgba(0, 0, 0, 0.35) 66%,
+    transparent 68%,
+    rgba(0, 0, 0, 0.4) 80%,
     rgba(0, 0, 0, 0.95) 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    transparent 48%,
-    rgba(0, 0, 0, 0.35) 66%,
+    transparent 68%,
+    rgba(0, 0, 0, 0.4) 80%,
     rgba(0, 0, 0, 0.95) 100%
   );
 }
