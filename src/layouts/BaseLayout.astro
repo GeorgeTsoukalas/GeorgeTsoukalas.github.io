@@ -4,7 +4,7 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'home' | 'research' | 'thoughts';
+  activeNav?: 'home' | 'thoughts';
 }
 
 const {
@@ -38,7 +38,13 @@ const {
       <header class={`site-header${activeNav === 'home' ? ' site-header--home' : ''}`}>
         {activeNav !== 'home' && <a href="/" class="site-title">George Tsoukalas</a>}
         <nav class="site-nav" aria-label="Primary">
-          <a href="/research" class={activeNav === 'research' ? 'active' : ''}>Research</a>
+          <a
+            href="https://scholar.google.com/citations?user=XbfbI7oAAAAJ&hl=en"
+            target="_blank"
+            rel="noopener"
+          >
+            Research
+          </a>
           <a href="/thoughts" class={activeNav === 'thoughts' ? 'active' : ''}>Thoughts</a>
         </nav>
       </header>
