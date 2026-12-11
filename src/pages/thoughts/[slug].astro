@@ -26,7 +26,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
   description={post.data.summary}
   activeNav="thoughts"
 >
-  <article>
+  <article class="essay-article">
     <header class="essay-header">
       <a href="/thoughts" class="essay-back">&larr; All thoughts</a>
       <h1 class="essay-title">{post.data.title}</h1>
@@ -34,23 +34,24 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
       <div class="essay-meta">George Tsoukalas &middot; {formattedDate}</div>
     </header>
 
-    {
-      tocHeadings.length > 0 && (
-        <nav class="essay-toc" aria-label="Table of contents">
-          <div class="essay-toc-title">Contents</div>
-          <ol>
-            {tocHeadings.map((h) => (
-              <li class={h.depth === 3 ? 'toc-sub' : ''}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
+    <div class="essay-body-wrap">
+      {
+        tocHeadings.length > 0 && (
+          <aside class="essay-toc" aria-label="Sections">
+            <ol>
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'toc-sub' : ''}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )
+      }
 
-    <div class="prose">
-      <Content />
+      <div class="prose">
+        <Content />
+      </div>
     </div>
   </article>
 </BaseLayout>

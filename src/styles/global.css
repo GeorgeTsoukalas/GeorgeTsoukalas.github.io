@@ -439,50 +439,62 @@ a:hover {
   color: var(--text-subtle);
 }
 
+.essay-body-wrap {
+  position: relative;
+}
+
 .essay-toc {
-  margin: 0 0 2.25rem;
-  padding: 1rem 1.25rem;
-  border-left: 2px solid var(--border);
-  background: rgba(243, 239, 233, 0.55);
-  border-radius: 0 8px 8px 0;
+  position: absolute;
+  top: 0;
+  left: -210px;
+  width: 175px;
+  height: 100%;
   font-family: var(--font-sans);
 }
 
-.essay-toc-title {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
-  margin-bottom: 0.5rem;
-}
-
 .essay-toc ol {
+  position: sticky;
+  top: 2.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.45rem;
 }
 
 .essay-toc li {
-  font-size: 0.84rem;
-  line-height: 1.4;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
 .essay-toc li.toc-sub {
-  padding-left: 1rem;
-  font-size: 0.8rem;
+  padding-left: 0.75rem;
+  font-size: 0.74rem;
 }
 
 .essay-toc a {
-  color: var(--text-muted);
+  color: var(--text-subtle);
   text-decoration: none;
 }
 
 .essay-toc a:hover {
-  color: var(--accent);
+  color: var(--text);
+}
+
+@media (max-width: 1140px) {
+  .essay-toc {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-bottom: 1.75rem;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .essay-toc ol {
+    position: static;
+  }
 }
 
 .prose {
