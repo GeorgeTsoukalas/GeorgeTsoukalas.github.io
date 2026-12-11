@@ -102,6 +102,7 @@ export const publications: Publication[] = [
     summary:
       'A multilingual benchmark of 1,697 formalizations across 640 Putnam competition problems in Lean, Isabelle, and Coq.',
     paperUrl: 'https://arxiv.org/pdf/2407.11214',
+    codeUrl: 'https://github.com/trishullab/PutnamBench',
     selected: true,
   },
   {
