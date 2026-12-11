@@ -5,7 +5,7 @@ date: 2026-12-11
 summary: "A short placeholder post showing typography, blockquotes, and KaTeX rendering for future essays."
 ---
 
-This is a starter post for the new **Writing** section. To publish a new essay, drop any Markdown file into `src/content/writing/` with a `title`, `date`, and `summary` in its frontmatter.
+This is a starter post for the new **Thoughts** section. To publish a new essay, drop any Markdown file into `src/content/thoughts/` with a `title`, `date`, and `summary` in its frontmatter.
 
 ## Clean Typography & Math
 

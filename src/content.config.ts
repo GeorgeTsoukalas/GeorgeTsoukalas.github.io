@@ -1,8 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const writing = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
+const thoughts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/thoughts' }),
   schema: z.object({
     title: z.string(),
     subtitle: z.string().optional(),
@@ -12,4 +12,4 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { writing };
+export const collections = { thoughts };

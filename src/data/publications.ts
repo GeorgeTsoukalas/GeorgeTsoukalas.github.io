@@ -1,5 +1,6 @@
 export interface Publication {
   title: string;
+  authors: string[];
   year: number;
   venue: string;
   award?: string;
@@ -11,27 +12,71 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
-    title: 'AlphaProof Nexus',
+    title: 'Discovering Formally Verified Quantum Programs with AI',
+    authors: [
+      'Sergey Shirobokov',
+      'Ben Jaderberg',
+      'Katerina Hristova',
+      'George Tsoukalas',
+      'Johannes Bausch',
+      'Eric Wieser',
+      'et al.',
+    ],
     year: 2026,
-    venue: 'Google DeepMind',
+    venue: 'Preprint',
     summary:
-      'Advancing AI-assisted formal mathematics and automated reasoning within DeepMind’s Science & Strategic Initiatives Unit.',
+      'Collaborating teams of AI agents synthesize novel quantum programs verified end-to-end in Lean, achieving order-of-magnitude speedups over human-designed baselines.',
+    paperUrl: 'https://arxiv.org/abs/2611.09822',
+    selected: true,
+  },
+  {
+    title: 'Advancing Mathematics Research with AI-Driven Formal Proof Search (AlphaProof Nexus)',
+    authors: [
+      'George Tsoukalas',
+      'Anton Kovsharov',
+      'Sergey Shirobokov',
+      'Anja Surina',
+      'Moritz Firsching',
+      'Gergely Bérczi',
+      'et al.',
+    ],
+    year: 2026,
+    venue: 'Science',
+    summary:
+      'Advancing AI-assisted formal mathematics and automated proof search on research-level mathematical problems.',
     paperUrl: 'https://arxiv.org/html/2605.22763v1',
     selected: true,
   },
   {
     title: 'Learning Interestingness in Automated Mathematical Theory Formation (FERMAT)',
+    authors: [
+      'George Tsoukalas',
+      'Rahul Saha',
+      'Amitayush Thakur',
+      'Sabrina Reguyal',
+      'Swarat Chaudhuri',
+    ],
     year: 2025,
     venue: 'NeurIPS 2025',
     award: 'Spotlight',
     summary:
       'An RL environment and LLM-guided evolutionary approach for discovering interesting mathematical concepts and theorems from scratch.',
     paperUrl: 'https://arxiv.org/abs/2511.14778',
-    codeUrl: 'https://github.com/trishullab/Fermat',
     selected: true,
   },
   {
     title: 'CLEVER: A Curated Benchmark for Formally Verified Code Generation',
+    authors: [
+      'Amitayush Thakur',
+      'Jasper Lee',
+      'George Tsoukalas',
+      'Meghana Sistla',
+      'Matthew Zhao',
+      'Stefan Zetzsche',
+      'Greg Durrett',
+      'Yisong Yue',
+      'Swarat Chaudhuri',
+    ],
     year: 2025,
     venue: 'NeurIPS 2025',
     summary:
@@ -41,17 +86,17 @@ export const publications: Publication[] = [
     selected: true,
   },
   {
-    title: 'ProofWala: Multilingual Proof Data Synthesis and Theorem-Proving',
-    year: 2025,
-    venue: 'Preprint / ITP 2026',
-    summary:
-      'A unified framework for multilingual proof-step synthesis and cross-assistant transfer across Lean and Coq.',
-    paperUrl: 'https://arxiv.org/abs/2502.04671',
-    codeUrl: 'https://github.com/trishullab/proof-wala',
-    selected: true,
-  },
-  {
     title: 'PutnamBench: Evaluating Neural Theorem-Provers on the Putnam Mathematical Competition',
+    authors: [
+      'George Tsoukalas',
+      'Jasper Lee',
+      'John Jennings',
+      'Jimmy Xin',
+      'Michelle Ding',
+      'Michael Jennings',
+      'Amitayush Thakur',
+      'Swarat Chaudhuri',
+    ],
     year: 2024,
     venue: 'NeurIPS 2024',
     award: 'ICML AI4Math Best Paper',
@@ -62,6 +107,13 @@ export const publications: Publication[] = [
   },
   {
     title: 'COPRA: An In-Context Learning Agent for Formal Theorem-Proving',
+    authors: [
+      'Amitayush Thakur',
+      'George Tsoukalas',
+      'Yeming Wen',
+      'Jimmy Xin',
+      'Swarat Chaudhuri',
+    ],
     year: 2024,
     venue: 'COLM 2024',
     summary:
@@ -71,6 +123,12 @@ export const publications: Publication[] = [
   },
   {
     title: 'k-NIM Trees: Characterization and Enumeration',
+    authors: [
+      'Charles R. Johnson',
+      'George Tsoukalas',
+      'Greyson C. Wesley',
+      'Zachary Zhao',
+    ],
     year: 2022,
     venue: 'Preprint',
     summary:
