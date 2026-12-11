@@ -24,8 +24,9 @@ export const publications: Publication[] = [
     date: 'Nov 2026',
     venue: 'Preprint',
     summary:
-      'A Lean library (<code>formal-quantum-computation</code>) for modeling quantum computation and an agentic system for discovering and verifying novel quantum algorithms across quantum primitives, chemistry, and simulation, achieving order-of-magnitude speedups over previous best constructions.',
+      'A Lean library, <code>formal-quantum-computation</code>, and agentic workflow for discovering formally verified quantum algorithms, achieving order-of-magnitude speedups across primitives, chemistry, and simulation.',
     paperUrl: 'https://arxiv.org/abs/2611.09822',
+    codeUrl: 'https://github.com/google-deepmind/formal-quantum-computation',
     selected: true,
   },
   {
