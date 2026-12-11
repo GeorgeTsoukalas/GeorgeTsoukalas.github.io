@@ -43,7 +43,7 @@ export const publications: Publication[] = [
     venue: 'Science',
     summary:
       'Advancing AI-assisted formal mathematics and automated proof search on research-level mathematical problems.',
-    paperUrl: 'https://arxiv.org/html/2605.22763v1',
+    paperUrl: 'https://www.science.org/doi/10.1126/science.aej2213',
     selected: true,
   },
   {
