@@ -9,7 +9,7 @@ This is a starter post for the new **Thoughts** section. To publish a new essay,
 
 ## Clean Typography & Math
 
-The essay layout is tuned for long-form reading—warm paper contrast, comfortable measure, and built-in KaTeX rendering for inline expressions like $\text{VP} \neq \text{VNP}$ or display equations:
+The essay layout is tuned for long-form reading with warm paper contrast, a comfortable measure, and built-in KaTeX rendering for inline expressions like $\text{VP} \neq \text{VNP}$ or display equations:
 
 $$
 P(\text{at least one success in } n \text{ independent tries}) = 1 - (1 - p)^n.
