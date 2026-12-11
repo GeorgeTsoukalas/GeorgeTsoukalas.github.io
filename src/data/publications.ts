@@ -19,7 +19,6 @@ export const publications: Publication[] = [
       'Katerina Hristova',
       'George Tsoukalas',
       'Johannes Bausch',
-      'Eric Wieser',
       'et al.',
     ],
     year: 2026,
@@ -48,7 +47,7 @@ export const publications: Publication[] = [
     selected: true,
   },
   {
-    title: 'Learning Interestingness in Automated Mathematical Theory Formation (FERMAT)',
+    title: 'Learning Interestingness in Automated Mathematical Theory Formation',
     authors: [
       'George Tsoukalas',
       'Rahul Saha',
