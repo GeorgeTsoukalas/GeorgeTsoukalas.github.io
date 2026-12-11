@@ -439,6 +439,52 @@ a:hover {
   color: var(--text-subtle);
 }
 
+.essay-toc {
+  margin: 0 0 2.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--border);
+  background: rgba(243, 239, 233, 0.55);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-sans);
+}
+
+.essay-toc-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-bottom: 0.5rem;
+}
+
+.essay-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.essay-toc li {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.essay-toc li.toc-sub {
+  padding-left: 1rem;
+  font-size: 0.8rem;
+}
+
+.essay-toc a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.essay-toc a:hover {
+  color: var(--accent);
+}
+
 .prose {
   font-size: 1.04rem;
   line-height: 1.6;

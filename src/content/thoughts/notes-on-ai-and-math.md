@@ -15,6 +15,12 @@ $$
 P(\text{at least one success in } n \text{ independent tries}) = 1 - (1 - p)^n.
 $$
 
+### Section Anchors & Subheadings
+
+Any `##` or `###` headings in a Markdown essay automatically populate the compact **Contents** box above the post.
+
+## Next Steps
+
 > Good research writing should feel effortless to read: generous margins, clear hierarchy, and zero visual clutter.
 
 Replace or delete this file whenever you are ready to publish your first real post.
