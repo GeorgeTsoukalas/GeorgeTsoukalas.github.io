@@ -18,6 +18,7 @@ function formatDate(date: Date) {
 
 <BaseLayout title="George Tsoukalas" activeNav="home">
   <section class="hero">
+    <canvas class="hero-automaton" id="hero-automaton" aria-hidden="true"></canvas>
     <img src="/images/sitepic.png" alt="George Tsoukalas" class="hero-avatar" />
     <div class="hero-meta">
       <h1>George Tsoukalas</h1>
@@ -125,4 +126,140 @@ function formatDate(date: Date) {
       }
     </ul>
   </section>
+
+  <script>
+    const canvas = document.getElementById('hero-automaton') as HTMLCanvasElement | null;
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cell = 6;
+      let cols = 0;
+      let rows = 0;
+      let grid: Uint8Array = new Uint8Array(0);
+      let age: Uint8Array = new Uint8Array(0);
+
+      // Gosper Glider Gun pattern (classic self-replicating/emitting automaton)
+      const gliderGun: [number, number][] = [
+        [1, 5], [1, 6], [2, 5], [2, 6],
+        [11, 5], [11, 6], [11, 7], [12, 4], [12, 8], [13, 3], [13, 9],
+        [14, 3], [14, 9], [15, 6], [16, 4], [16, 8], [17, 5], [17, 6],
+        [17, 7], [18, 6],
+        [21, 3], [21, 4], [21, 5], [22, 3], [22, 4], [22, 5],
+        [23, 2], [23, 6], [25, 1], [25, 2], [25, 6], [25, 7],
+        [35, 3], [35, 4], [36, 3], [36, 4],
+      ];
+
+      // R-pentomino + extra gliders for organic life on the right
+      const rPentomino: [number, number][] = [
+        [1, 0], [2, 0], [0, 1], [1, 1], [1, 2],
+      ];
+
+      function init() {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        cols = Math.max(40, Math.floor(rect.width / cell));
+        rows = Math.max(16, Math.floor(rect.height / cell));
+        grid = new Uint8Array(cols * rows);
+        age = new Uint8Array(cols * rows);
+
+        const ox = Math.max(0, cols - 40);
+        const oy = Math.max(1, Math.floor((rows - 11) / 2));
+        for (const [dx, dy] of gliderGun) {
+          const x = ox + dx;
+          const y = oy + dy;
+          if (x >= 0 && x < cols && y >= 0 && y < rows) {
+            grid[y * cols + x] = 1;
+            age[y * cols + x] = 3;
+          }
+        }
+        const rx = Math.max(0, cols - 14);
+        const ry = Math.max(2, rows - 8);
+        for (const [dx, dy] of rPentomino) {
+          const x = rx + dx;
+          const y = ry + dy;
+          if (x >= 0 && x < cols && y >= 0 && y < rows) {
+            grid[y * cols + x] = 1;
+            age[y * cols + x] = 1;
+          }
+        }
+      }
+
+      function step() {
+        const next = new Uint8Array(cols * rows);
+        const nextAge = new Uint8Array(cols * rows);
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            let n = 0;
+            for (let dy = -1; dy <= 1; dy++) {
+              for (let dx = -1; dx <= 1; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                const nx = (x + dx + cols) % cols;
+                const ny = (y + dy + rows) % rows;
+                n += grid[ny * cols + nx];
+              }
+            }
+            const idx = y * cols + x;
+            const alive = grid[idx] === 1;
+            if ((alive && (n === 2 || n === 3)) || (!alive && n === 3)) {
+              next[idx] = 1;
+              nextAge[idx] = alive ? Math.min(age[idx] + 1, 6) : 1;
+            }
+          }
+        }
+        grid = next;
+        age = nextAge;
+      }
+
+      function draw() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Subtle faint grid dots on the right
+        ctx.fillStyle = 'rgba(120, 113, 108, 0.08)';
+        for (let y = 0; y < rows; y++) {
+          for (let x = Math.floor(cols * 0.48); x < cols; x++) {
+            ctx.fillRect(x * cell + 2, y * cell + 2, 1, 1);
+          }
+        }
+
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const idx = y * cols + x;
+            if (grid[idx]) {
+              const a = age[idx];
+              if (a === 1) {
+                ctx.fillStyle = 'rgba(154, 52, 18, 0.55)'; // fresh birth: warm terracotta
+              } else if (a <= 3) {
+                ctx.fillStyle = 'rgba(77, 124, 95, 0.52)'; // active: sage green
+              } else {
+                ctx.fillStyle = 'rgba(87, 83, 78, 0.34)'; // stable: warm stone
+              }
+              ctx.beginPath();
+              ctx.roundRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2, 1.5);
+              ctx.fill();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      init();
+      draw();
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) {
+        setInterval(() => {
+          step();
+          draw();
+        }, 230);
+      }
+      window.addEventListener('resize', () => {
+        init();
+        draw();
+      });
+    }
+  </script>
 </BaseLayout>

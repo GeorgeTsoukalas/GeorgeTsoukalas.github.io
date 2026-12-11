@@ -113,20 +113,40 @@ a:hover {
   padding: 1.65rem 1.85rem;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(250, 248, 245, 0.72) 0%,
-      rgba(250, 248, 245, 0.25) 52%,
-      rgba(250, 248, 245, 0) 76%
-    ),
-    url('/images/hero-tree.jpg');
-  background-size: cover;
-  background-position: right center;
+  background: #fdfbf8;
   box-shadow:
     0 10px 28px -8px rgba(28, 25, 23, 0.14),
     0 4px 10px -4px rgba(28, 25, 23, 0.08);
   overflow: hidden;
+}
+
+.hero-automaton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.35) 66%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.35) 66%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+}
+
+.hero-avatar,
+.hero-meta {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-avatar {
