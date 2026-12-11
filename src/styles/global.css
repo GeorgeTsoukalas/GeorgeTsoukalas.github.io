@@ -26,7 +26,9 @@ html {
   color: var(--text);
   font-family: var(--font-serif);
   font-size: 19px;
-  line-height: 1.72;
+  line-height: 1.68;
+  word-spacing: -0.04em;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -43,13 +45,20 @@ body {
 
 /* Header / Nav */
 .site-header {
-  padding: 2.25rem 0 1.5rem;
+  padding: 2rem 0 1.25rem;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.site-header--home {
+  justify-content: flex-end;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 1.5rem;
 }
 
 .site-title {
