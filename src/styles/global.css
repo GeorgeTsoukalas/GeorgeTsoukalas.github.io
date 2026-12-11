@@ -582,7 +582,23 @@ a:hover {
 @media (max-width: 600px) {
   .hero {
     flex-direction: column;
+    align-items: flex-start;
     gap: 1.1rem;
+  }
+
+  .hero-automaton {
+    -webkit-mask-image: linear-gradient(
+      220deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.55) 32%,
+      transparent 56%
+    );
+    mask-image: linear-gradient(
+      220deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.55) 32%,
+      transparent 56%
+    );
   }
 
   .essay-title {

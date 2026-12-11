@@ -119,10 +119,13 @@ const selectedPubs = publications.filter((p) => p.selected);
       function init() {
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        cols = Math.max(48, Math.floor(rect.width / cell));
-        rows = Math.max(24, Math.floor(rect.height / cell));
+        if (rect.width < 1 || rect.height < 1) return;
+        const w = Math.round(rect.width);
+        const h = Math.round(rect.height);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        cols = Math.ceil(w / cell);
+        rows = Math.ceil(h / cell);
         grid = new Uint8Array(cols * rows);
         age = new Uint8Array(cols * rows);
 
@@ -199,10 +202,11 @@ const selectedPubs = publications.filter((p) => p.selected);
           draw();
         }, 160);
       }
-      window.addEventListener('resize', () => {
+      const ro = new ResizeObserver(() => {
         init();
         draw();
       });
+      ro.observe(canvas);
     }
   </script>
 </BaseLayout>
