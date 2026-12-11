@@ -24,7 +24,7 @@ export const publications: Publication[] = [
     date: 'Nov 2026',
     venue: 'Preprint',
     summary:
-      'AI agents synthesize novel, Lean-verified quantum algorithms, achieving order-of-magnitude speedups over prior human-designed routines.',
+      'AI agents synthesize novel, Lean-verified quantum algorithms across quantum arithmetic, parallel search, and scientific simulations (including fusion, photochemistry, and drug metabolism), achieving order-of-magnitude speedups over prior human-designed routines.',
     paperUrl: 'https://arxiv.org/abs/2611.09822',
     selected: true,
   },
@@ -42,7 +42,7 @@ export const publications: Publication[] = [
     date: 'May 2026',
     venue: 'Science',
     summary:
-      'An early agentic formal proof-search system in Lean that autonomously resolved open Erdős problems and made progress across algebraic geometry and quantum optics.',
+      'An early agentic formal proof-search system in Lean that autonomously resolved open Erdős problems and conjectures in algebraic geometry and quantum optics.',
     paperUrl: 'https://www.science.org/doi/10.1126/science.aej2213',
     selected: true,
   },
