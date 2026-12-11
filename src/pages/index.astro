@@ -1,19 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { publications } from '../data/publications';
 
 const selectedPubs = publications.filter((p) => p.selected);
-const posts = (await getCollection('thoughts', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
-
-function formatDate(date: Date) {
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-  });
-}
 ---
 
 <BaseLayout title="George Tsoukalas" activeNav="home">
@@ -99,28 +88,6 @@ function formatDate(date: Date) {
                 )}
               </span>
             </div>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="section">
-    <div class="section-header">
-      <h2 class="section-title">Thoughts</h2>
-      <a href="/thoughts" class="section-more">All thoughts &rarr;</a>
-    </div>
-    <ul class="post-list">
-      {
-        posts.slice(0, 4).map((post) => (
-          <li class="post-item">
-            <div class="post-row">
-              <a href={`/thoughts/${post.id}`} class="post-link">
-                {post.data.title}
-              </a>
-              <span class="post-date">{formatDate(post.data.date)}</span>
-            </div>
-            <p class="post-summary">{post.data.summary}</p>
           </li>
         ))
       }

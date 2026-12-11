@@ -3,6 +3,7 @@ title: "Notes on AI and Formal Mathematics"
 subtitle: "A starter essay demonstrating the long-form reading layout and LaTeX math support."
 date: 2026-12-11
 summary: "A short placeholder post showing typography, blockquotes, and KaTeX rendering for future essays."
+draft: true
 ---
 
 This is a starter post for the new **Thoughts** section. To publish a new essay, drop any Markdown file into `src/content/thoughts/` with a `title`, `date`, and `summary` in its frontmatter.
