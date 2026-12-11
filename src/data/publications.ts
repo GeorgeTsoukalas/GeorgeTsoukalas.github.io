@@ -35,8 +35,6 @@ export const publications: Publication[] = [
       'Anton Kovsharov',
       'Sergey Shirobokov',
       'Anja Surina',
-      'Moritz Firsching',
-      'Gergely Bérczi',
       'et al.',
     ],
     date: 'May 2026',
