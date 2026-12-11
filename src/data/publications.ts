@@ -1,7 +1,7 @@
 export interface Publication {
   title: string;
   authors: string[];
-  year: number;
+  date: string;
   venue: string;
   award?: string;
   summary: string;
@@ -21,7 +21,7 @@ export const publications: Publication[] = [
       'Johannes Bausch',
       'et al.',
     ],
-    year: 2026,
+    date: 'Nov 2026',
     venue: 'Preprint',
     summary:
       'Collaborating teams of AI agents synthesize novel quantum programs verified end-to-end in Lean, achieving order-of-magnitude speedups over human-designed baselines.',
@@ -39,7 +39,7 @@ export const publications: Publication[] = [
       'Gergely Bérczi',
       'et al.',
     ],
-    year: 2026,
+    date: 'May 2026',
     venue: 'Science',
     summary:
       'Advancing AI-assisted formal mathematics and automated proof search on research-level mathematical problems.',
@@ -55,11 +55,11 @@ export const publications: Publication[] = [
       'Sabrina Reguyal',
       'Swarat Chaudhuri',
     ],
-    year: 2025,
+    date: 'Nov 2025',
     venue: 'NeurIPS 2025',
     award: 'Spotlight',
     summary:
-      'An RL environment and LLM-guided evolutionary approach for discovering interesting mathematical concepts and theorems from scratch.',
+      'An RL environment and LLM-guided evolutionary approach for discovering interesting mathematical concepts and theorems without any priors.',
     paperUrl: 'https://arxiv.org/abs/2511.14778',
     selected: true,
   },
@@ -76,7 +76,7 @@ export const publications: Publication[] = [
       'Yisong Yue',
       'Swarat Chaudhuri',
     ],
-    year: 2025,
+    date: 'May 2025',
     venue: 'NeurIPS 2025',
     summary:
       'A benchmark of 161 end-to-end formally verified code generation problems in Lean, testing both specification synthesis and provably correct implementation.',
@@ -96,11 +96,11 @@ export const publications: Publication[] = [
       'Amitayush Thakur',
       'Swarat Chaudhuri',
     ],
-    year: 2024,
+    date: 'Jul 2024',
     venue: 'NeurIPS 2024',
     award: 'ICML AI4Math Best Paper',
     summary:
-      'A multilingual benchmark of 1,697 formalizations across 640 Putnam competition problems in Lean 4, Isabelle, and Coq.',
+      'A multilingual benchmark of 1,697 formalizations across 640 Putnam competition problems in Lean, Isabelle, and Coq.',
     paperUrl: 'https://arxiv.org/pdf/2407.11214',
     selected: true,
   },
@@ -113,7 +113,7 @@ export const publications: Publication[] = [
       'Jimmy Xin',
       'Swarat Chaudhuri',
     ],
-    year: 2024,
+    date: 'May 2024',
     venue: 'COLM 2024',
     summary:
       'A stateful backtracking in-context learning agent for formal theorem-proving in Lean and Coq.',
@@ -128,7 +128,7 @@ export const publications: Publication[] = [
       'Greyson C. Wesley',
       'Zachary Zhao',
     ],
-    year: 2022,
+    date: 'Aug 2022',
     venue: 'Preprint',
     summary:
       'Graph-theoretic characterization and enumeration of k-NIM trees in inverse eigenvalue problems for graphs.',
