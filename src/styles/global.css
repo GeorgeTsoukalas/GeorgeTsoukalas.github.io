@@ -192,9 +192,20 @@ a:hover {
 }
 
 .social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   color: var(--text-muted);
   text-decoration: none;
   border-bottom: 1px solid transparent;
+}
+
+.social-links svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  opacity: 0.78;
+  flex-shrink: 0;
 }
 
 .social-links a:hover {
