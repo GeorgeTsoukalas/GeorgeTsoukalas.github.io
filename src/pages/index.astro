@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publications } from '../data/publications';
+
+const selectedPubs = publications.filter((p) => p.selected);
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+  });
+}
+---
+
+<BaseLayout title="George Tsoukalas" activeNav="home">
+  <section class="hero">
+    <img src="/images/sitepic.png" alt="George Tsoukalas" class="hero-avatar" />
+    <div class="hero-meta">
+      <h1>George Tsoukalas</h1>
+      <p class="hero-role">
+        Research Scientist at Google DeepMind &middot; CS Ph.D. Student at UT Austin
+      </p>
+      <p class="hero-location">London, UK / Austin, TX</p>
+      <div class="social-links">
+        <a href="mailto:george.tsoukalas@utexas.edu">Email</a>
+        <a
+          href="https://scholar.google.com/citations?user=XbfbI7oAAAAJ&hl=en"
+          target="_blank"
+          rel="noopener"
+        >
+          Scholar
+        </a>
+        <a href="https://github.com/GeorgeTsoukalas" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/gtsoukal" target="_blank" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/in/gtutexas" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/files/GeorgeTsoukalasCV.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bio">
+    <p>
+      I am a Ph.D. student in Computer Science at the University of Texas at Austin, advised by
+      Swarat Chaudhuri, and a Research Scientist at Google DeepMind in the Science &amp; Strategic
+      Initiatives Unit.
+    </p>
+    <p>
+      My work sits at the intersection of AI and the mathematical sciences—exploring how reasoning
+      systems can discover, formalize, and verify mathematics. Previously, I studied mathematics at
+      Rutgers University.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Selected Research</h2>
+      <a href="/research" class="section-more">All work &rarr;</a>
+    </div>
+    <ul class="pub-list">
+      {
+        selectedPubs.map((pub) => (
+          <li class="pub-item">
+            <div class="pub-top">
+              <span class="pub-title">{pub.title}</span>
+              <span class="pub-year">{pub.year}</span>
+            </div>
+            <p class="pub-summary">{pub.summary}</p>
+            <div class="pub-meta">
+              <span class="pub-venue">{pub.venue}</span>
+              {pub.award && <span class="pub-award">{pub.award}</span>}
+              <span class="pub-links">
+                {pub.paperUrl && (
+                  <a href={pub.paperUrl} target="_blank" rel="noopener">
+                    Paper
+                  </a>
+                )}
+                {pub.codeUrl && (
+                  <a href={pub.codeUrl} target="_blank" rel="noopener">
+                    Code
+                  </a>
+                )}
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Writing</h2>
+      <a href="/writing" class="section-more">All essays &rarr;</a>
+    </div>
+    <ul class="post-list">
+      {
+        posts.slice(0, 4).map((post) => (
+          <li class="post-item">
+            <div class="post-row">
+              <a href={`/writing/${post.id}`} class="post-link">
+                {post.data.title}
+              </a>
+              <span class="post-date">{formatDate(post.data.date)}</span>
+            </div>
+            <p class="post-summary">{post.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

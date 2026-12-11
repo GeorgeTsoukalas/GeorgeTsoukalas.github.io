@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${post.data.title} — George Tsoukalas`}
+  description={post.data.summary}
+  activeNav="writing"
+>
+  <article>
+    <header class="essay-header">
+      <a href="/writing" class="essay-back">&larr; All writing</a>
+      <h1 class="essay-title">{post.data.title}</h1>
+      {post.data.subtitle && <p class="essay-subtitle">{post.data.subtitle}</p>}
+      <div class="essay-meta">George Tsoukalas &middot; {formattedDate}</div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

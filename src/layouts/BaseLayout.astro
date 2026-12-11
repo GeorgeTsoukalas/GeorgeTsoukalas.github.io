@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'research' | 'writing';
+}
+
+const {
+  title = 'George Tsoukalas',
+  description = 'Research Scientist at Google DeepMind and CS Ph.D. student at UT Austin working on AI for mathematics and automated reasoning.',
+  activeNav = 'home',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <a href="/" class="site-title">George Tsoukalas</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/research" class={activeNav === 'research' ? 'active' : ''}>Research</a>
+          <a href="/writing" class={activeNav === 'writing' ? 'active' : ''}>Writing</a>
+          <a href="/files/GeorgeTsoukalasCV.pdf" target="_blank" rel="noopener">CV</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>George Tsoukalas</span>
+        <span>London / Austin</span>
+      </footer>
+    </div>
+  </body>
+</html>
