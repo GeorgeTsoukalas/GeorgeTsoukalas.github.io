@@ -24,7 +24,7 @@ export const publications: Publication[] = [
     date: 'Nov 2026',
     venue: 'Preprint',
     summary:
-      'AI agents synthesize novel, Lean-verified quantum algorithms across quantum arithmetic, parallel search, and scientific simulations (including fusion, photochemistry, and drug metabolism), achieving order-of-magnitude speedups over prior human-designed routines.',
+      'Introduces a Lean library for modeling quantum computation, enabling AI agents to discover and verify novel quantum algorithms across quantum arithmetic, parallel search, and scientific simulations with order-of-magnitude speedups over previous best constructions.',
     paperUrl: 'https://arxiv.org/abs/2611.09822',
     selected: true,
   },
