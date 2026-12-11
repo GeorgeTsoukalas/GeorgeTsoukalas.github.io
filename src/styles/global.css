@@ -263,6 +263,15 @@ a:hover {
   line-height: 1.42;
 }
 
+.pub-summary code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--text);
+  background: var(--surface);
+  padding: 0.08rem 0.3rem;
+  border-radius: 4px;
+}
+
 .pub-meta {
   display: flex;
   flex-wrap: wrap;

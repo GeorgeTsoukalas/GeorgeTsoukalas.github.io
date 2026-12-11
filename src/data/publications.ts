@@ -24,12 +24,12 @@ export const publications: Publication[] = [
     date: 'Nov 2026',
     venue: 'Preprint',
     summary:
-      'Developed "formal-quantum-computation", a Lean library for modeling quantum computation, which AI agents use to discover and verify novel quantum algorithms across quantum primitives, chemistry, and simulation, achieving order-of-magnitude speedups over previous best constructions.',
+      'Developed <code>formal-quantum-computation</code>, a Lean library for modeling quantum computation, which AI agents use to discover and verify novel quantum algorithms across quantum primitives, chemistry, and simulation, achieving order-of-magnitude speedups over previous best constructions.',
     paperUrl: 'https://arxiv.org/abs/2611.09822',
     selected: true,
   },
   {
-    title: 'Advancing Mathematics Research with AI-Driven Formal Proof Search (AlphaProof Nexus)',
+    title: 'Advancing Mathematics Research with AI-Driven Formal Proof Search',
     authors: [
       'George Tsoukalas',
       'Anton Kovsharov',
@@ -40,7 +40,7 @@ export const publications: Publication[] = [
     date: 'May 2026',
     venue: 'Science',
     summary:
-      'An early agentic formal proof-search system in Lean that autonomously resolved open Erdős problems and conjectures in algebraic geometry and quantum optics.',
+      'An early agentic formal proof-search system (AlphaProof Nexus) in Lean that autonomously resolved open Erdős problems and conjectures in algebraic geometry and quantum optics.',
     paperUrl: 'https://www.science.org/doi/10.1126/science.aej2213',
     selected: true,
   },

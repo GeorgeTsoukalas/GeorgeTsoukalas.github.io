@@ -81,7 +81,7 @@ function formatDate(date: Date) {
                 </>
               ))}
             </p>
-            <p class="pub-summary">{pub.summary}</p>
+            <p class="pub-summary" set:html={pub.summary} />
             <div class="pub-meta">
               <span class="pub-venue">{pub.venue}</span>
               {pub.award && <span class="pub-award">{pub.award}</span>}
