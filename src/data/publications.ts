@@ -24,7 +24,7 @@ export const publications: Publication[] = [
     date: 'Nov 2026',
     venue: 'Preprint',
     summary:
-      'Developed <code>formal-quantum-computation</code>, a Lean library for modeling quantum computation, which AI agents use to discover and verify novel quantum algorithms across quantum primitives, chemistry, and simulation, achieving order-of-magnitude speedups over previous best constructions.',
+      'A Lean library (<code>formal-quantum-computation</code>) for modeling quantum computation and an agentic system for discovering and verifying novel quantum algorithms across quantum primitives, chemistry, and simulation, achieving order-of-magnitude speedups over previous best constructions.',
     paperUrl: 'https://arxiv.org/abs/2611.09822',
     selected: true,
   },
