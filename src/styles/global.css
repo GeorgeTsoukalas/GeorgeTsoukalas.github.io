@@ -41,6 +41,7 @@ body {
 .container {
   max-width: var(--measure);
   margin: 0 auto;
+  padding-bottom: 4rem;
 }
 
 /* Header / Nav */
