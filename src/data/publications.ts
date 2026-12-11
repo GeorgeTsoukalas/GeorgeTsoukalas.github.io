@@ -100,7 +100,7 @@ export const publications: Publication[] = [
     venue: 'NeurIPS 2024',
     award: 'ICML AI4Math Best Paper',
     summary:
-      'A multilingual benchmark of 1,697 formalizations across 640 Putnam competition problems in Lean, Isabelle, and Coq.',
+      'A benchmark of 672 Putnam competition problems formalized in Lean, Isabelle, and Coq.',
     paperUrl: 'https://arxiv.org/pdf/2407.11214',
     codeUrl: 'https://github.com/trishullab/PutnamBench',
     selected: true,
